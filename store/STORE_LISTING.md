@@ -25,23 +25,30 @@
 ## Store listing (English)
 **Extension name / short description:** taken from the manifest automatically.
 
-**Description** (paste as-is, ~1,150 characters)
+**Description** (paste as-is)
 ```
 Sidebar Peek lets you see what a channel is streaming before you click it.
 
-Hover over any channel in the left sidebar on twitch.tv and a small live preview pops up next to it. Move the mouse away and it closes. Click the channel as usual to open it.
+Hover over a channel in the left sidebar on twitch.tv and a small live preview pops up next to it. Hover over a stream card on the Home, Browse or Following page and the thumbnail turns into the live stream, right inside the card. Move the mouse away and it stops. Click as usual to open the channel.
 
 FEATURES
 • Live, muted preview of the stream right next to the sidebar
-• Instant feel: a live thumbnail appears immediately and the video fades in as soon as it plays
-• Recently watched previews stay ready, so hovering again is instant
-• Stream title, game and viewer count under the video (can be turned off)
+• Live previews inside stream cards on Home, Browse and Following, in Twitch's own style
+• Instant feel: the thumbnail stays visible and the video fades in as soon as it plays
+• Recently watched sidebar previews stay ready, so hovering again is instant
+• Stream title, game and viewer count under the sidebar preview (can be turned off)
 • "Video only" mode that hides all buttons and overlays on top of the preview
 • Adjustable player size and hover delay
+• Card previews can be turned off if you only want the sidebar
 • Optional: skip the content-warning screen in previews (off by default, 18+ only)
 
+HOW TO USE
+1. Open twitch.tv.
+2. Hover over a channel in the left sidebar, or over a stream card, for a moment to see the preview.
+3. Click the Sidebar Peek icon in the toolbar to change settings.
+
 PRIVACY
-Sidebar Peek does not collect or send any personal data. Your settings are stored in your browser. The preview is loaded directly from Twitch's own embedded player.
+Sidebar Peek does not collect or send any personal data. Your settings are stored in your browser. Previews are loaded directly from Twitch's own embedded player.
 
 Sidebar Peek is an independent project and is not affiliated with or endorsed by Twitch Interactive, Inc.
 ```
