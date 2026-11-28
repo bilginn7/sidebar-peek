@@ -20,7 +20,7 @@ thpLoadSettings().then((s) => {
   renderSize(s.width);
   $('openDelay').value = s.openDelay;
   $('delayLabel').textContent = `${s.openDelay} ms`;
-  for (const id of ['cleanVideo', 'showHeader', 'showInfo', 'skipWarning']) $(id).checked = !!s[id];
+  for (const id of ['cardPreviews', 'cleanVideo', 'showHeader', 'showInfo', 'skipWarning']) $(id).checked = !!s[id];
 });
 
 $('width').addEventListener('input', (e) => renderSize(+e.target.value));
@@ -46,6 +46,6 @@ thpLoadSettings().then((s) => {
 $('keepWarm').addEventListener('input', (e) => ($('warmLabel').textContent = warmText(e.target.value)));
 $('keepWarm').addEventListener('change', (e) => save({ keepWarm: +e.target.value }));
 
-for (const id of ['cleanVideo', 'showHeader', 'showInfo', 'skipWarning']) {
+for (const id of ['cardPreviews', 'cleanVideo', 'showHeader', 'showInfo', 'skipWarning']) {
   $(id).addEventListener('change', (e) => save({ [id]: e.target.checked }));
 }

@@ -87,3 +87,26 @@
 .thp-popup.thp-ready .thp-thumb {
   opacity: 0;
 }
+
+/* In-place previews on stream cards (Home, Browse, Following) */
+.thp-card-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;   /* clicks still go to Twitch's card link */
+  opacity: 0;             /* thumbnail stays visible until the video plays */
+  transition: opacity 180ms ease;
+  background: #000;
+}
+
+.thp-card-wrap.thp-card-ready {
+  opacity: 1;
+}
+
+.thp-card-wrap iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}

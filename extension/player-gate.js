@@ -9,7 +9,8 @@
   let settings = { ...THP_DEFAULTS };
 
   if (window.top === window) return;           // not inside an iframe
-  if (window.name !== 'thp-preview') return;   // not our preview player
+  const isCard = window.name === 'thp-card';   // in-place preview on a stream card
+  if (window.name !== 'thp-preview' && !isCard) return;   // not our preview player
 
   const log = (...a) => console.debug('[Sidebar Peek]', ...a);
 
@@ -34,7 +35,9 @@
     }
   }
   let gateShowing = false; // a warning the user must click is on screen
-  const wantClean = () => settings.cleanVideo && !gateShowing;
+  // Card previews always show just the video: the card itself already shows
+  // Twitch's LIVE badge, viewer count and title.
+  const wantClean = () => (isCard || settings.cleanVideo) && !gateShowing;
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'sync') return;
     for (const [k, v] of Object.entries(changes)) settings[k] = v.newValue;

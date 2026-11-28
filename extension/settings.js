@@ -7,7 +7,8 @@ const THP_DEFAULTS = {
   showInfo: true,      // stream title + game + viewers below the video
   openDelay: 250,      // ms of hovering before the preview is shown (it starts loading after 80 ms)
   keepWarm: 30,        // seconds a watched preview keeps running hidden (0 = off)
-  skipWarning: false   // auto-click Twitch's content warning in previews (user opt-in)
+  skipWarning: false,  // auto-click Twitch's content warning in previews (user opt-in)
+  cardPreviews: true   // play the stream in place when hovering stream cards (Home, Browse, Following)
 };
 
 // Twitch requires embedded players to be at least 400x300 px; 534 wide keeps 16:9 at 300 high.
