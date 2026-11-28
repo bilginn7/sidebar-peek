@@ -22,6 +22,7 @@
   let current = null; // { card, channel, wrap, iframe }
   let startTimer = null;
   let stopTimer = null;
+  let pendingCard = null; // card whose preview is scheduled but not started
 
   // Find the stream card under the mouse and its live thumbnail.
   function cardFromTarget(t) {
@@ -72,6 +73,7 @@
 
   function stop() {
     clearTimeout(startTimer);
+    pendingCard = null;
     clearTimeout(stopTimer);
     if (current) current.wrap.remove(); // removing the iframe stops the stream
     current = null;
@@ -90,9 +92,11 @@
     if (!info) return;
     clearTimeout(stopTimer);
     if (current && current.card === info.card) return; // still on the same card
+    if (pendingCard === info.card) return;               // already waiting for this card
     clearTimeout(startTimer);
+    pendingCard = info.card;
     // The thumbnail stays visible while the stream loads, so waiting is invisible.
-    startTimer = setTimeout(() => start(info), settings.openDelay);
+    startTimer = setTimeout(() => { pendingCard = null; start(info); }, settings.openDelay);
   }, true);
 
   document.addEventListener('mouseout', (e) => {
@@ -101,6 +105,7 @@
     const to = e.relatedTarget instanceof Node ? e.relatedTarget : null;
     if (to && card.contains(to)) return; // moving within the same card
     clearTimeout(startTimer);
+    if (pendingCard === card) pendingCard = null;
     if (current && current.card === card) {
       stopTimer = setTimeout(stop, CLOSE_DELAY_MS);
     }

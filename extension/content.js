@@ -66,6 +66,7 @@
   let preloadTimer = null;
   let revealTimer = null;
   let closeTimer = null;
+  let pendingChannel = null;    // channel whose preload is scheduled but not started
 
   // --- Preconnect ---
   let lastPreconnect = 0;
@@ -250,17 +251,23 @@
     const channel = channelFromAnchor(anchor);
     if (!channel) return;
     cancelClose();
-    clearTimeout(preloadTimer);
-    clearTimeout(revealTimer);
 
+    // Still on the same channel (the mouse just moved between the avatar, name
+    // and viewer count inside one row): keep the pending timers running.
     if (active && active.channel === channel) {
       activeAnchor = anchor;
       return;
     }
+    if (pendingChannel === channel) return;
+
+    clearTimeout(preloadTimer);
+    clearTimeout(revealTimer);
+    pendingChannel = null;
     const switching = !!(active && active.shown); // moving from one preview to the next
     if (active) hide(active);
 
     const start = () => {
+      pendingChannel = null;
       const p = getPreview(channel);
       active = p;
       activeAnchor = anchor;
@@ -274,12 +281,16 @@
     };
     // Already-warm channels and preview-to-preview switches go instantly.
     if (switching || previews.has(channel)) start();
-    else preloadTimer = setTimeout(start, PRELOAD_DELAY_MS);
+    else {
+      pendingChannel = channel;
+      preloadTimer = setTimeout(start, PRELOAD_DELAY_MS);
+    }
   }
 
   function closeActive() {
     clearTimeout(preloadTimer);
     clearTimeout(revealTimer);
+    pendingChannel = null;
     if (active) hide(active);
     active = null;
     activeAnchor = null;
@@ -291,6 +302,7 @@
 
   function scheduleClose() {
     clearTimeout(preloadTimer);
+    pendingChannel = null;
     clearTimeout(closeTimer);
     closeTimer = setTimeout(closeActive, CLOSE_DELAY_MS);
   }
